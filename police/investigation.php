@@ -1,11 +1,4 @@
 <?php
-/**
- * police/investigation.php
- *
- * Lets a police officer add a new investigation update for a report
- * that has been Verified or Resolved. Allows advancing status through
- * Investigating, Resolved, and final Closed states.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('police');

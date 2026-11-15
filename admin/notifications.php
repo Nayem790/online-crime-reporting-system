@@ -1,14 +1,4 @@
 <?php
-/**
- * admin/notifications.php
- *
- * Shows all notifications belonging to the logged-in administrator,
- * using the existing notifications table only (user_id = admin).
- * The schema supports notifications for any user role -- this page
- * simply displays whatever exists for the admin's own account.
- * Notifications unread at the time of this page load are highlighted,
- * then marked as read automatically -- no extra buttons needed.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('admin');

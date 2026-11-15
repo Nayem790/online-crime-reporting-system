@@ -1,14 +1,4 @@
 <?php
-/**
- * citizen/dashboard.php
- *
- * Citizen landing page after login. Shows summary statistics and the most
- * recent reports for the logged-in citizen only. Built from the existing
- * crime_reports / crime_categories tables -- no schema changes.
- *
- * Schema notes: the owner column is crime_reports.user_id and the creation
- * timestamp is crime_reports.submitted_at.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('citizen');
@@ -18,7 +8,6 @@ $recentLimit = 10;   // rows shown in the "Recent Crime Reports" table
 
 /**
  * Professional case reference, e.g. CR-2026-00014
- * (year of submission + zero-padded report_id).
  */
 if (!function_exists('format_case_id')) {
     function format_case_id($reportId, $submittedAt) {

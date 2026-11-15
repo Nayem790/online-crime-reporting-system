@@ -1,10 +1,4 @@
 <?php
-/**
- * admin/reports.php
- *
- * Administrator, read-only, system-wide view of all crime reports
- * (FR-19), with advanced search, status, category, and exact date / timeframe filters.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('admin');

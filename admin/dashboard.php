@@ -1,11 +1,4 @@
 <?php
-/**
- * admin/dashboard.php
- *
- * Landing page for a logged-in Administrator. Shows system-wide
- * statistics, status breakdown with interactive charts, category analytics,
- * and recent system-wide activities.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('admin');

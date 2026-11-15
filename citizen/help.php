@@ -1,11 +1,4 @@
 <?php
-/**
- * citizen/help.php
- *
- * Displays Help & Resources content: emergency contacts, safety
- * guidelines, and FAQ. All content comes from the existing
- * help_resources table (resource_type distinguishes the three kinds).
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('citizen');

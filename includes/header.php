@@ -1,13 +1,6 @@
 <?php
 /**
- * includes/header.php
- *
- * Shared page header. Include this at the top of every page, after any
- * require_login()/require_role() checks have already run (so redirects
- * happen before any HTML is sent).
- *
- * Optional: set $pageTitle before including this file to customize
- * the browser tab title, e.g. $pageTitle = 'My Reports';
+ * Shared page header. Include this at the top of every page
  */
 
 require_once __DIR__ . '/auth.php';

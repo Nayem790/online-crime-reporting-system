@@ -1,11 +1,4 @@
 <?php
-/**
- * includes/navbar.php
- *
- * Role-aware navigation bar. Included automatically by header.php.
- * Assumes auth.php / functions.php have already been loaded, so
- * $pdo, BASE_URL, sanitize_input(), and the session are available.
- */
 
 $navRole = $_SESSION['role'] ?? null;
 

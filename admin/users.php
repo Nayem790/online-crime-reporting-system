@@ -1,12 +1,4 @@
 <?php
-/**
- * admin/users.php
- *
- * Administrator management of Citizen accounts (FR-16): view, add,
- * edit, and remove. Uses only the existing users table, always
- * scoped to role = 'citizen' so this page can never touch police or
- * admin accounts.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('admin');

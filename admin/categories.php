@@ -1,16 +1,4 @@
 <?php
-/**
- * admin/categories.php
- *
- * Administrator management of crime categories (FR-18): view, add,
- * edit, and remove. Uses only the existing crime_categories table.
- *
- * Note: crime_reports.category_id uses ON DELETE RESTRICT in the
- * schema, so deleting a category that already has reports linked to
- * it will fail at the database level. That failure is caught and
- * shown as a friendly message -- categories in use are never
- * silently deleted or left in a broken state.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('admin');

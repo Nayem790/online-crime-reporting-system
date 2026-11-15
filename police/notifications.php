@@ -1,12 +1,4 @@
 <?php
-/**
- * police/notifications.php
- *
- * Shows all notifications belonging to the logged-in police officer,
- * using the existing notifications table only (user_id = officer).
- * Notifications unread at the time of this page load are highlighted,
- * then marked as read automatically -- no extra buttons needed.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('police');

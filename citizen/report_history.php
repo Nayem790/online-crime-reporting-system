@@ -1,10 +1,4 @@
 <?php
-/**
- * citizen/report_history.php
- *
- * Shows every crime report submitted by the logged-in citizen.
- * Scoped strictly to the citizen's own user_id.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('citizen');
@@ -13,7 +7,6 @@ $userId = $_SESSION['user_id'];
 
 /**
  * Professional case reference, e.g. CR-2026-00014
- * (year of submission + zero-padded report_id).
  */
 if (!function_exists('format_case_id')) {
     function format_case_id($reportId, $submittedAt) {

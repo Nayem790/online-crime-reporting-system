@@ -1,7 +1,5 @@
 <?php
 /**
- * police/reports.php
- *
  * Lists all crime reports in the system. Supports search by keyword,
  * Case ID/number, filtering by status, category, and exact date/timeframe with Executive Portal styling.
  */

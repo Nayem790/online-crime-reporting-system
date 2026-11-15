@@ -1,11 +1,4 @@
 <?php
-/**
- * login.php
- *
- * Single login form for all three roles. The role is read from the
- * matched USERS row (not chosen by the user), and login_user()/
- * redirect_to_dashboard() send each user to the correct dashboard.
- */
 
 require_once __DIR__ . '/includes/auth.php';
 

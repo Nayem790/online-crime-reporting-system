@@ -1,11 +1,4 @@
 <?php
-/**
- * citizen/report_details.php
- *
- * Shows full details of one crime report: crime info, category,
- * evidence, verification info, investigation updates, and the 
- * Executive Visual Case Tracking Stepper with Print/PDF Export.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('citizen');

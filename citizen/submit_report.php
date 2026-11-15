@@ -1,11 +1,4 @@
 <?php
-/**
- * citizen/submit_report.php
- *
- * Lets a logged-in citizen submit a new crime report, optionally with
- * multiple evidence files (JPG/JPEG/PNG/PDF). Uses only the existing
- * crime_reports, crime_categories, and evidence tables.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('citizen');

@@ -1,40 +1,5 @@
-/* ==========================================================================
-   Online Crime Reporting and Case Management System
-   assets/css/style.css  --  Executive portal theme (v2)
 
-   Layers on top of Bootstrap 5.3 (CDN, loaded in includes/header.php /
-   footer.php). Bootstrap's own CSS variables (--bs-*) are re-themed wherever
-   possible, so existing markup (btn-primary, badge bg-*, table-hover, card
-   shadow-sm, alerts, forms ...) picks up the new look with NO PHP changes.
-
-   TABLE OF CONTENTS
-    1. Design tokens (palette, radii, shadows, Bootstrap overrides)
-    2. Base & typography
-    3. Navbar (+ active link state)
-    4. Sidebar (optional layout component)
-    5. Footer
-    6. Cards
-    7. Dashboard stat cards   (.stat-card)
-    8. Case tracking stepper  (.tracking-container)
-    9. Tables
-   10. Status badges          (.badge-pending ... + Bootstrap bg-* mapping)
-   11. Buttons
-   12. Forms
-   13. File upload / evidence containers
-   14. Modals
-   15. Alerts, dropdowns, accordion, progress, list groups
-   16. Page-specific polish (login/register, homepage, detail pages)
-   17. Accessibility helpers
-   18. Responsive adjustments
-   19. Reduced-motion preferences
-   ========================================================================== */
-
-
-/* ==========================================================================
-   1. DESIGN TOKENS
-   ========================================================================== */
 :root {
-    /* Slate scale: authority / security feel */
     --brand-950: #020617;
     --brand-900: #0f172a;
     --brand-800: #1e293b;
@@ -114,9 +79,9 @@
 }
 
 
-/* ==========================================================================
-   2. BASE & TYPOGRAPHY
-   ========================================================================== */
+ 
+   /* 2. BASE & TYPOGRAPHY */
+ 
 html {
     -webkit-text-size-adjust: 100%;
 }
@@ -656,13 +621,7 @@ hr { border-color: var(--brand-200); opacity: 1; }
 
 
 /* ==========================================================================
-   10. STATUS BADGES (soft / subtle)
-   --------------------------------------------------------------------------
-   a) New explicit classes:  .badge-pending  .badge-verified
-      .badge-investigating  .badge-resolved  .badge-closed  .badge-rejected
-   b) Existing markup uses Bootstrap's bg-* classes (via PHP
-      get_status_badge_class()), so those are mapped to the same soft palette
-      below -- no PHP change needed.
+   10. STATUS BADGES 
    ========================================================================== */
 .badge {
     padding: 0.4em 0.8em;

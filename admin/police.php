@@ -1,17 +1,4 @@
 <?php
-/**
- * admin/police.php
- *
- * Administrator management of Police Officer accounts (FR-17): view,
- * add, edit, and remove. Uses only the existing users table, always
- * scoped to role = 'police'. Police accounts can only be created here
- * -- there is no public self-registration for this role.
- *
- * Note: investigations.officer_id uses ON DELETE RESTRICT in the
- * schema, so deleting an officer who has existing investigation
- * records will fail at the database level. That failure is caught
- * and shown as a friendly message rather than a fatal error.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('admin');

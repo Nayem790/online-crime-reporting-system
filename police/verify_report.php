@@ -1,11 +1,4 @@
 <?php
-/**
- * police/verify_report.php
- *
- * Lets a police officer verify or reject a Pending crime report.
- * Updates crime_reports status/verified_by/verified_at/verification_remarks
- * and creates a notification for the citizen in Executive Portal design.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('police');

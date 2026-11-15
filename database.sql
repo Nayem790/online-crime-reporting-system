@@ -4,12 +4,7 @@ CREATE DATABASE IF NOT EXISTS crime_reporting_system
 
 USE crime_reporting_system;
 
--- ------------------------------------------------------------
--- 1. USERS
--- Single table for Citizen / Police / Administrator (role column)
--- reset_token / reset_token_expiry support FR-03 (Forgot Password)
--- without requiring email delivery (out of scope per proposal).
--- ------------------------------------------------------------
+
 CREATE TABLE users (
     user_id             INT AUTO_INCREMENT PRIMARY KEY,
     full_name           VARCHAR(100)     NOT NULL,
@@ -23,9 +18,8 @@ CREATE TABLE users (
     created_at          DATETIME         NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
 -- 2. CRIME_CATEGORIES
--- ------------------------------------------------------------
+
 CREATE TABLE crime_categories (
     category_id     INT AUTO_INCREMENT PRIMARY KEY,
     category_name   VARCHAR(100)   NOT NULL UNIQUE,
@@ -33,12 +27,8 @@ CREATE TABLE crime_categories (
     created_at      DATETIME       NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
 -- 3. CRIME_REPORTS  (central entity)
--- status kept as VARCHAR(50) to match the approved ERD's declared
--- type; the allowed set (Pending, Verified, Rejected, Investigating,
--- Resolved) is enforced at the application layer.
--- ------------------------------------------------------------
+
 CREATE TABLE crime_reports (
     report_id             INT AUTO_INCREMENT PRIMARY KEY,
     user_id                INT           NOT NULL,
@@ -70,9 +60,8 @@ CREATE TABLE crime_reports (
     INDEX idx_report_status (status)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- 4. EVIDENCE  (1 report : N evidence files)
--- ------------------------------------------------------------
+-- 4. EVIDENCE 
+
 CREATE TABLE evidence (
     evidence_id     INT AUTO_INCREMENT PRIMARY KEY,
     report_id       INT           NOT NULL,
@@ -88,9 +77,7 @@ CREATE TABLE evidence (
     INDEX idx_evidence_report (report_id)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- 5. INVESTIGATIONS  (1 report : N updates, 1 officer : N investigations)
--- ------------------------------------------------------------
+-- 5. INVESTIGATIONS  
 CREATE TABLE investigations (
     investigation_id   INT AUTO_INCREMENT PRIMARY KEY,
     report_id          INT           NOT NULL,
@@ -112,9 +99,8 @@ CREATE TABLE investigations (
     INDEX idx_investigation_officer (officer_id)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
--- 6. NOTIFICATIONS  (1 user : N notifications, 1 report : N notifications)
--- ------------------------------------------------------------
+-- 6. NOTIFICATIONS 
+
 CREATE TABLE notifications (
     notification_id     INT AUTO_INCREMENT PRIMARY KEY,
     user_id              INT           NOT NULL,
@@ -135,10 +121,8 @@ CREATE TABLE notifications (
     INDEX idx_notification_read (user_id, is_read)
 ) ENGINE=InnoDB;
 
--- ------------------------------------------------------------
 -- 7. HELP_RESOURCES  (independent entity, no FK relationships)
--- resource_type distinguishes: emergency_contact / safety_guideline / faq
--- ------------------------------------------------------------
+
 CREATE TABLE help_resources (
     resource_id     INT AUTO_INCREMENT PRIMARY KEY,
     title           VARCHAR(150)  NOT NULL,
@@ -148,9 +132,7 @@ CREATE TABLE help_resources (
     created_at      DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB;
 
--- ============================================================
 -- SEED DATA (minimal, so the system is demoable immediately)
--- ============================================================
 
 -- Default administrator account. Password is: Admin@123
 -- (bcrypt hash, verifiable with PHP's password_verify())
@@ -225,9 +207,6 @@ CREATE TABLE IF NOT EXISTS case_status_history (
 ) ENGINE=InnoDB;
 
 
--- ============================================================
--- NOTE ON DEFAULT ADMIN LOGIN
+-- DEFAULT ADMIN LOGIN
 -- Email:    admin@crms.local
 -- Password: Admin@123
--- Change this password after first login in a real deployment.
--- ============================================================

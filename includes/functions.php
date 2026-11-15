@@ -1,7 +1,5 @@
 <?php
 /**
- * includes/functions.php
- *
  * Reusable helper functions used across the whole project.
  * Starts the session once and opens the shared PDO connection
  * (via config/database.php) so no other file needs to duplicate it.

@@ -1,17 +1,3 @@
-/**
- * assets/js/script.js
- *
- * Frontend-only enhancements for the Online Crime Reporting and Case
- * Management System. Everything here is a convenience layer on top of
- * server-side logic that already exists in the PHP files -- the
- * server remains the authority on every check performed here
- * (required fields, password match, evidence file type/size/count).
- * Nothing here can be trusted on its own and nothing here replaces
- * a server-side check.
- *
- * No external libraries beyond the Bootstrap bundle already loaded
- * by includes/footer.php.
- */
 
 document.addEventListener('DOMContentLoaded', function () {
     wireFormSubmitHandlers();
@@ -20,29 +6,6 @@ document.addEventListener('DOMContentLoaded', function () {
     autoDismissAlerts();
 });
 
-/* ============================================================
-   1. Unified submit handling for every form marked novalidate
-   ------------------------------------------------------------
-   Forms in this project use the HTML "novalidate" attribute so the
-   browser's default validation bubbles are suppressed in favor of
-   Bootstrap's ".was-validated" styling. This single handler, in
-   order, per form:
-     a) Runs the browser's own constraint validation (required,
-        type="email", minlength, pattern, custom validity, etc.)
-        and reveals Bootstrap's valid/invalid styling.
-     b) If this is the evidence upload form (submit_report.php,
-        identified by its unique #evidence file input), re-checks
-        the selected files client-side.
-     c) If this is the verify/reject form (police/verify_report.php,
-        identified by its unique input[name="decision"]), asks for
-        confirmation before an irreversible decision is submitted.
-     d) If this is the investigation update form
-        (police/investigation.php, identified by being a POST form
-        with a select[name="status"]), asks for confirmation only
-        when the officer is about to close the case ("Resolved").
-   Forms not matching any of the above (login, register, profile,
-   admin add/edit forms) simply get step (a) and submit normally.
-   ============================================================ */
 function wireFormSubmitHandlers() {
     var forms = document.querySelectorAll('form[novalidate]');
 
@@ -95,13 +58,6 @@ function wireFormSubmitHandlers() {
 
 /* ============================================================
    2. Evidence file validation (client-side pre-check only)
-   ------------------------------------------------------------
-   Mirrors the *rules* already enforced in includes/functions.php's
-   validate_file_upload() -- allowed extensions, max size, max file
-   count -- purely so the citizen finds out immediately instead of
-   after a full page submit. The server still independently checks
-   extension, real MIME type (via finfo), and size on every request;
-   this client check cannot be trusted and does not replace it.
    ============================================================ */
 var EVIDENCE_MAX_FILES = 5;
 var EVIDENCE_MAX_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB
@@ -151,12 +107,6 @@ function wireEvidenceLiveFeedback() {
 
 /* ============================================================
    3. Live "passwords match" feedback
-   ------------------------------------------------------------
-   Applies wherever a #confirm_password field exists alongside a
-   #password or #new_password field (register.php, and both forms
-   on citizen/profile.php). Uses the native setCustomValidity() API
-   so a mismatch also correctly fails the Bootstrap validation step
-   above -- the server still re-checks the match independently.
    ============================================================ */
 function wirePasswordConfirmation() {
     var confirmField = document.getElementById('confirm_password');
@@ -212,11 +162,6 @@ function clearFieldError(input) {
 
 /* ============================================================
    5. Auto-dismiss flash messages after a short delay
-   ------------------------------------------------------------
-   Uses Bootstrap's own Alert component (already loaded in
-   includes/footer.php) -- no custom animation code is added here,
-   just triggering the existing dismiss behavior on a timer. The
-   manual close button continues to work as before at any time.
    ============================================================ */
 function autoDismissAlerts() {
     if (typeof bootstrap === 'undefined' || !bootstrap.Alert) {

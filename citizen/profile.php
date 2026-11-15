@@ -1,11 +1,4 @@
 <?php
-/**
- * citizen/profile.php
- *
- * Lets the logged-in citizen view and update their own profile
- * (full_name, email, phone, address) and change their password.
- * Uses the existing users table only.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('citizen');

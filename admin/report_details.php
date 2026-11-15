@@ -1,10 +1,4 @@
 <?php
-/**
- * admin/report_details.php
- *
- * Administrator detailed view of a single crime report with 
- * professional Print / Export PDF support.
- */
 
 require_once __DIR__ . '/../includes/auth.php';
 require_role('admin');
